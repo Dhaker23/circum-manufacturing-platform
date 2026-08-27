@@ -1,32 +1,179 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+// CIRCUM — Prisma schema (Phase 1: Identity, Organization, RBAC, Audit)
+// Provider: postgresql (per ADR-0001). Dev/test runtime: PGlite (per ADR-0011).
+// Staging/production: real PostgreSQL server.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
-model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  name      String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+// ─────────────────────────────────────────────────────────────────────────────
+// Organization
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Site {
+  id        String       @id @default(cuid())
+  code      String       @unique
+  name      String
+  country   String
+  timezone  String       @default("UTC")
+  status    SiteStatus   @default(ACTIVE)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  departments Department[]
+  users      UserRole[]
+  audit      AuditEvent[]
+
+  @@map("sites")
 }
 
-model Post {
+model Department {
   id        String   @id @default(cuid())
-  title     String
-  content   String?
-  published Boolean  @default(false)
-  authorId  String
+  siteId    String
+  code      String
+  name      String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  site   Site   @relation(fields: [siteId], references: [id], onDelete: Restrict)
+  users  UserRole[]
+
+  @@unique([siteId, code], name: "department_site_code_unique")
+  @@map("departments")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// RBAC — User → Role → Permission → Scope (per ADR-0004)
+// ─────────────────────────────────────────────────────────────────────────────
+
+model User {
+  id            String       @id @default(cuid())
+  email         String       @unique
+  name          String
+  passwordHash  String?
+  status        UserStatus    @default(PENDING)
+  lastLoginAt   DateTime?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  roles         UserRole[]
+  auditActions  AuditEvent[]
+
+  @@map("users")
+}
+
+model Role {
+  id          String           @id @default(cuid())
+  slug        String           @unique
+  name        String
+  description String?
+  isSystem    Boolean          @default(false)
+  status      RoleStatus       @default(ACTIVE)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  users       UserRole[]
+  permissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id     String           @id @default(cuid())
+  slug   String           @unique // e.g. "user.create", "batch-review.approve"
+  module String           // e.g. "user", "batch-review"
+  action String           // e.g. "view", "create", "approve"
+  label String
+  roles  RolePermission[]
+
+  @@unique([module, action], name: "permission_module_action_unique")
+  @@map("permissions")
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  createdAt    DateTime @default(now())
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("role_permissions")
+}
+
+// UserRole grants a Role to a User scoped to a Site + Department (the Scope per ADR-0004).
+// Scope = (Site, Department, Module, Action) — the Module/Action come from the
+// Permission via the Role's RolePermission entries.
+model UserRole {
+  userId       String
+  roleId       String
+  siteId       String
+  departmentId String
+  grantedAt    DateTime @default(now())
+  grantedBy    String?
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  site       Site       @relation(fields: [siteId], references: [id], onDelete: Restrict)
+  department Department @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+
+  @@id([userId, roleId, siteId, departmentId])
+  @@map("user_roles")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Audit — immutable controlled-action trail (per Master Prompt §17)
+// ─────────────────────────────────────────────────────────────────────────────
+
+model AuditEvent {
+  id            String   @id @default(cuid())
+  timestamp     DateTime @default(now())
+  actorId       String?
+  actorEmail    String
+  action        String   // e.g. "user.create", "role.update"
+  module        String   // e.g. "user", "role"
+  entityType    String   // e.g. "User", "Role"
+  entityId      String
+  previousState Json?
+  newState      Json
+  reason        String?
+  sessionId     String?
+  ipAddress     String?
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  site  Site? @relation(fields: [siteId], references: [id], onDelete: SetNull)
+
+  siteId String?
+
+  @@index([timestamp])
+  @@index([actorId])
+  @@index([entityType, entityId])
+  @@index([module])
+  @@map("audit_events")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Enums
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum SiteStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum UserStatus {
+  ACTIVE
+  PENDING
+  DISABLED
+}
+
+enum RoleStatus {
+  ACTIVE
+  DISABLED
 }

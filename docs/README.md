@@ -48,7 +48,8 @@ These are referenced by `docs/PRD/README.md` but not duplicated.
 | [0008](adr/0008-phase-0-hygiene.md) | Phase 0 Technical Hygiene | Accepted |
 | [0009](adr/0009-kpi-governance.md) | KPI Dictionary Governance | Accepted |
 | [0010](adr/0010-live-preview-gates.md) | Live Preview Approval Gates | Accepted |
+| [0011](adr/0011-pglite-development-runtime.md) | PGlite Development Runtime for PostgreSQL-First Implementation | Accepted |
 
 ## Current phase
 
-Phase 1 — Identity & Administration (implementation). See `docs/architecture/phase-1-implementation-scope.md` for the implementation scope and preview-vs-production clarifications (A–E).
+Phase 1 — Identity & Administration (implementation, Slice 1: PostgreSQL + Prisma foundation). See `docs/architecture/phase-1-implementation-scope.md` and `docs/adr/0011-pglite-development-runtime.md`.
