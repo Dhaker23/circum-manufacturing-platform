@@ -51,4 +51,4 @@ These are referenced by `docs/PRD/README.md` but not duplicated.
 
 ## Current phase
 
-Phase 0 — Discovery & Blueprint. See `docs/architecture/phase-0-decisions.md` for the consolidated owner decisions.
+Phase 1 — Identity & Administration (implementation). See `docs/architecture/phase-1-implementation-scope.md` for the implementation scope and preview-vs-production clarifications (A–E).

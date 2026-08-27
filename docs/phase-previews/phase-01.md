@@ -174,14 +174,18 @@ Modified files:
 
 ## Known limitations
 
-1. **No real authentication** — session is a zustand store, not next-auth. Phase 1 implementation (Gate B) will add next-auth v4 with Credentials provider + JWT sessions + `middleware.ts`.
+> **See [docs/architecture/phase-1-implementation-scope.md](../architecture/phase-1-implementation-scope.md) for the full Phase 1 implementation scope and the explicit preview-vs-production boundary (clarifications A–E).**
+
+1. **No real authentication** — session is a zustand store, not next-auth. Phase 1 implementation (Gate B) will add next-auth v4 with Credentials provider + JWT sessions + `middleware.ts`. **(Clarification A)**
 2. **No real database** — all data is in-memory DEMO/TEST. Phase 1 implementation will add PostgreSQL + Prisma schema (User/Role/Permission/UserRole/RolePermission/Site/Department/AuditEvent).
-3. **No real RBAC enforcement** — role-access is a client-side map for preview. Phase 1 implementation will add `requirePermission(action, module, scope)` server-side guard.
+3. **No real RBAC enforcement** — role-access is a client-side map for preview. Phase 1 implementation will add `requirePermission(action, module, scope)` server-side guard. **(Clarification B)**
 4. **Locale hydration** — persisted locale hydrates after first render (EN flashes briefly on reload when locale=ar/fr). next-intl middleware in Phase 1 will fix this.
 5. **Permission Matrix** shows 7 sample roles (not all 19) for readability — full matrix in Phase 1 will be paginated/filterable.
 6. **No real audit trail writes** — audit events are static demo data. Phase 1 will wire the audit writer.
-7. **Phase Selector** — Phases 2–14 are disabled/pending (correctly; they don't exist yet).
-8. **PREVIEW STATE CONTROLS panel** is preview-only and clearly labeled; it will not exist in production.
+7. **Batch Review workflow stepper is PREVIEW/DEMO ONLY** — no batch release/disposition implemented in Phase 1. That is Phase 9 scope. **(Clarification C)**
+8. **No AI, QMS release, CAPA closure, controlled approval, or quality decision** implemented — these belong to their assigned future phases. **(Clarification D)**
+9. **Phase Selector** — Phases 2–14 are disabled/pending (correctly; they don't exist yet).
+10. **PREVIEW STATE CONTROLS panel** is preview-only and clearly labeled; it will not exist in production.
 
 ## Owner decision
 
