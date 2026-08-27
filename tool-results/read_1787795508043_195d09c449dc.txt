@@ -1,0 +1,765 @@
+     1→# CIRCUM LIFE SCIENCES — MASTER PRODUCT REQUIREMENTS DOCUMENT
+     2→## UPDATED CONSOLIDATED EDITION — LIVE UI/UX PREVIEW + GITHUB DELIVERY
+     3→
+     4→**Status:** MASTER SOURCE OF TRUTH  
+     5→**Purpose:** Medical Device Manufacturing & Quality Management Platform
+     6→
+     7→> **Owner-requested engineering additions in this edition:** (1) a live browser-visible UI/UX preview for every phase before implementation approval, and (2) a controlled GitHub delivery workflow for accepted development changes. These additions extend the delivery method; they do not replace or weaken the existing product requirements.
+     8→
+     9→### 1. Product Vision
+    10→Build a production-grade Medical Device Manufacturing & Quality Management Platform for a regulated manufacturing/CDMO environment.
+    11→
+    12→The platform combines Production, Device/Batch/Lot Traceability, BOM/Material Lots, Quality Management, NCR, Deviations, CAPA, Change Control, Risk Management, Document Control, Training, Equipment/Maintenance/Calibration, Cleanroom Monitoring, Laboratory/Testing, IQ/OQ/PQ and validation workflows, Packaging, Sterilization, Batch Review/Release, Lean/OEE/VSM, Analytics, controlled AI assistance, and Enterprise Security.
+    13→
+    14→Priority:
+    15→1. Safety
+    16→2. Quality
+    17→3. Traceability
+    18→4. Data integrity
+    19→5. Controlled workflows
+    20→6. Validation evidence
+    21→7. Security
+    22→8. Operational efficiency
+    23→9. Lean/OEE/VSM
+    24→10. AI assistance
+    25→
+    26→### 2. Circum Context
+    27→The supplied company context describes Circum Life Sciences as a vertically integrated CDMO focused on medical devices and life sciences, established between Switzerland, France and Tunisia, with Circum Medtech Pharma supporting activities before manufacturing and Circum Life Sciences focusing on manufacturing.
+    28→
+    29→Do not invent real operational data. Sites, products, customers, employees, equipment, cleanroom limits, sterilization parameters, laboratory specifications, regulatory acceptance criteria and capacities must be configurable. Use clearly labelled DEMO/TEST data where real data is unavailable.
+    30→
+    31→### 3. Users and RBAC
+    32→Configurable roles include Super Administrator, Site Administrator, Plant Manager, Production Manager, Production Planner, Shift Supervisor, Operator, Quality Manager, QA Reviewer/Approver, Quality Engineer, Laboratory Technician, Validation Engineer, Maintenance Manager, Maintenance Technician, Calibration Technician, Warehouse/Logistics Manager, Lean Manager, Auditor and Executive Viewer.
+    33→
+    34→Permissions must support least privilege, site/department/module access and controlled workflow transitions.
+    35→
+    36→### 4. Languages
+    37→Initial UI: French, English and Arabic. Arabic must support RTL. No hard-coded user-facing strings.
+    38→
+    39→### 5. Core Modules
+    40→**Manufacturing:** sites/departments, product/device master, revisions, BOM/materials, suppliers, process routing, manufacturing instructions, production planning, work orders, manufacturing batches/device lots, production execution, shifts/handover.
+    41→
+    42→**Traceability:** forward and backward genealogy:
+    43→Customer/Project → Product → Revision → BOM → Material Lot → Work Order → Batch/Device Lot → Operations → Equipment → Operators → Inspection/Testing → Packaging → Sterilization → Disposition → Shipment.
+    44→
+    45→**Quality/QMS:** inspection, NCR/nonconformity, deviations, RCA, CAPA, change control, risk management, supplier quality, audits, batch review, release/disposition.
+    46→
+    47→Controlled records require unique ID, status, owner, evidence, approval history, audit trail and closure criteria.
+    48→
+    49→**Document Control:** Draft → Review → Approval → Effective → Revision → Obsolete/Retired.
+    50→
+    51→**Training:** Employee → Required Training → Training → Assessment → Competency → Authorization.
+    52→
+    53→**Equipment:** equipment master, maintenance, calibration and status tracking. Calibration statuses: VALID / EXPIRING / EXPIRED / OUT OF SERVICE.
+    54→
+    55→**Validation:** IQ, OQ, PQ, process validation, equipment qualification, cleanroom qualification and test-method validation where applicable. Workflow: Requirement → Protocol → Execution → Result → Deviation → Approval → Report. Never invent acceptance criteria.
+    56→
+    57→**Cleanroom:** configurable room, classification, point, parameter, unit, alert/action limits, results and excursions. Never hard-code limits.
+    58→
+    59→**Laboratory:** Product/Lot → Sample → Test → Method → Specification → Result → Review → Disposition. Never invent specifications.
+    60→
+    61→**Packaging:** packaging materials/lots, configuration, process, equipment, operators, parameters and inspection.
+    62→
+    63→**Sterilization:** configurable support for applicable processes such as EtO, Gamma, Beta/e-beam or X-ray. Track device lot, sterilization lot, cycle, equipment, parameters, validation status, routine cycle, testing, deviations and release status. Software must never autonomously release sterile product.
+    64→
+    65→### 6. Batch Review / Release
+    66→Batch review may include production, materials, traceability, equipment, operators, inspection, laboratory, deviations, NCR, CAPA, packaging, sterilization and controlled documents.
+    67→
+    68→Workflow: Ready for Review → QA Review → Approved / Hold / Rework / Reject.
+    69→
+    70→Release/disposition requires authorized human action.
+    71→
+    72→### 7. Lean / OEE / VSM
+    73→Lean/OEE/VSM remains part of Circum, but is built on trusted manufacturing and quality data.
+    74→
+    75→OEE = Availability × Performance × Quality.
+    76→
+    77→Support takt time, cycle time, FPY, scrap, rework, downtime, MTBF, MTTR, Pareto and bottleneck analysis.
+    78→
+    79→VSM: Supplier → Material → Process → Inventory → Process → Customer. Calculate lead time, value-added time, non-value-added time and value-added ratio.
+    80→
+    81→### 8. Analytics
+    82→Dashboards: planned vs actual production, OEE, availability, performance, quality, downtime, reject rate, delivery performance, critical problems, overdue actions and bottlenecks.
+    83→
+    84→Reports: shift, daily, weekly, monthly, OEE trends, quality trends, downtime Pareto, equipment performance, recurrence and action effectiveness.
+    85→
+    86→### 9. AI Assistant
+    87→AI may assist with factory/QMS Q&A, approved-document Q&A, batch investigation, root-cause hypotheses, recurrence detection, trend explanation, KPI analysis, report drafting and recommendations.
+    88→
+    89→Responses must distinguish Answer / Evidence / Interpretation / Recommendation / Limitations.
+    90→
+    91→AI must NEVER release product, approve batch disposition, close CAPA, close critical problems, approve deviations/changes/documents, modify validated parameters, override specifications, delete quality records or fabricate evidence.
+    92→
+    93→Human approval remains mandatory. Core factory workflows must continue if AI is unavailable.
+    94→
+    95→### 10. Security / Data Integrity
+    96→Implement authentication, RBAC, least privilege, secure sessions, API authorization, input validation, applicable injection/XSS/CSRF protection, secrets management, audit logs, backup/recovery and monitoring.
+    97→
+    98→Database constraints and transactions must prevent duplicates, broken references, impossible quantities/timestamps and unauthorized state transitions.
+    99→
+   100→Normal users cannot edit/delete controlled audit history.
+   101→
+   102→### 11. Architecture
+   103→Preferred stack: Next.js/React/TypeScript, Tailwind CSS, Python/FastAPI, PostgreSQL, Docker/Docker Compose, Redis only where justified, Keycloak or equivalent, Python analytics and a provider-agnostic AI/RAG layer.
+   104→
+   105→Architecture:
+   106→Presentation → API → Application Services → Domain Logic → Infrastructure → Database/Cache/Events.
+   107→
+   108→Critical business logic must not live only in the UI.
+   109→
+   110→The existing project must be inspected before imposing architectural changes.
+   111→
+   112→### 12. Local-First
+   113→Core factory workflows must operate on the internal factory LAN without continuous Internet access. Internet may be used for cloud AI, authorized integrations, updates and remote administration.
+   114→
+   115→### 13. Integrations
+   116→Use controlled adapters for ERP, MES, PLC, SCADA, IoT, Barcode/RFID, LIMS, PLM, HR and maintenance systems. Avoid tight coupling to one vendor.
+   117→
+   118→### 14. UI/UX — MODERN INDUSTRIAL ENTERPRISE DIRECTION
+   119→Professional industrial enterprise interface: clear, fast, trustworthy, accessible, data-dense but readable, desktop-first with selected tablet/mobile workflows. Use KPI cards, tables, charts, timelines, status indicators, drill-downs, workflow views, VSM, notifications, search and filters. Motion must improve usability, not distract.
+   120→
+   121→#### 14.1 Reference visual direction
+   122→The owner supplied Circum and LeanFactory dashboard references. They establish visual direction, not business data or literal page requirements.
+   123→
+   124→Target characteristics:
+   125→- Dark navy application navigation/sidebar.
+   126→- Clean light workspace and strong content hierarchy.
+   127→- Blue primary action/selection language with restrained semantic colors for quality and operational status.
+   128→- Compact KPI cards with prominent values, supporting objectives and trend context.
+   129→- Rounded cards, subtle borders and restrained shadows.
+   130→- Top header with site/context, search and user controls.
+   131→- Filter controls near the start of data-heavy pages.
+   132→- Data-dense tables with progress indicators and status chips.
+   133→- Bar, line and donut/Pareto-style charts where they improve operational decisions.
+   134→- Alert and action panels for critical conditions and overdue work.
+   135→- Quick-access actions for high-frequency factory workflows.
+   136→- Clear drill-down from executive KPI to operational record and evidence.
+   137→- Modern spacing and typography with strong alignment/grid discipline.
+   138→- Minimal decorative motion.
+   139→
+   140→Do not clone the reference screenshots pixel-for-pixel. Reinterpret the visual language inside Circum terminology, workflows, authorization rules and data model.
+   141→
+   142→#### 14.2 Reusable design system
+   143→Create or extend a reusable design system covering:
+   144→- Typography and numerical hierarchy.
+   145→- Spacing and layout grid.
+   146→- Surface/card/border/radius/elevation rules.
+   147→- Semantic statuses: success, warning, critical, info, neutral.
+   148→- Buttons, inputs, selects, date/range filters and search.
+   149→- Tables, pagination, sorting and density modes.
+   150→- KPI/metric cards.
+   151→- Charts and legends.
+   152→- Alerts, notifications and activity feeds.
+   153→- Timelines, workflow steppers and approval states.
+   154→- Modals/drawers and record-detail panels.
+   155→- Loading/skeleton, empty, error and permission-denied states.
+   156→- Keyboard/focus/accessibility behavior.
+   157→- RTL-safe layout primitives.
+   158→
+   159→Prefer the existing project's component library when it already satisfies these needs.
+   160→
+   161→### 15. LIVE UI/UX PREVIEW REQUIREMENT — NEW OWNER REQUEST
+   162→A browser-visible live preview is required for every Phase 0–14.
+   163→
+   164→The preview is a delivery gate, not a decorative design artifact.
+   165→
+   166→#### 15.1 Per-phase flow
+   167→For each phase:
+   168→UX objective → screen inventory → design system/component plan → live browser preview → owner review → UX approval → implementation → browser verification.
+   169→
+   170→#### 15.2 Minimum preview capabilities
+   171→Where the environment supports them, the preview must include:
+   172→- Phase selector or clearly documented phase route.
+   173→- Real running application/dev-server view.
+   174→- Synthetic deterministic DEMO/TEST data.
+   175→- Interactive evaluation of navigation, forms, tables, charts and workflow states relevant to the phase.
+   176→- Loading, empty, error and permission states where relevant.
+   177→- Desktop-first view plus relevant tablet/mobile behavior.
+   178→- French, English and Arabic strings where relevant.
+   179→- RTL preview for Arabic screens.
+   180→- No production data in previews.
+   181→- No hidden preview-only state that could bypass real authorization/workflow rules.
+   182→
+   183→#### 15.3 Preview record
+   184→Store a lightweight design record under `docs/phase-previews/` containing:
+   185→- Phase number.
+   186→- Preview route/URL.
+   187→- Screens covered.
+   188→- Design decisions.
+   189→- Component/system changes.
+   190→- DEMO/TEST data used.
+   191→- Accessibility/RTL notes.
+   192→- Owner decision.
+   193→- Revision history.
+   194→
+   195→Required status values:
+   196→`UX PREVIEW STATUS: READY FOR OWNER APPROVAL`  
+   197→`UX PREVIEW STATUS: CHANGES REQUIRED`  
+   198→`UX PREVIEW STATUS: BLOCKED`
+   199→
+   200→### 16. GITHUB SOURCE-CONTROL / DELIVERY REQUIREMENT — NEW OWNER REQUEST
+   201→The project should be connected to the owner's GitHub repository whenever the environment is authorized and technically capable.
+   202→
+   203→Repository placeholder until the actual URL is known:
+   204→`<GITHUB_REPOSITORY_URL>`
+   205→
+   206→#### 16.1 Discovery
+   207→Phase 0 must inspect Git remotes, branches, working tree, existing conventions and GitHub access.
+   208→
+   209→#### 16.2 Recommended branch strategy
+   210→- Keep the repository's protected/default production branch unchanged.
+   211→- Recommended GLM development branch: `glm5.2-development`.
+   212→- Use feature branches where the existing repository convention requires them.
+   213→- Never force-push or rewrite protected history without owner approval.
+   214→
+   215→#### 16.3 Continuous accepted-change sync
+   216→After each coherent, tested change set:
+   217→1. Check Git state.
+   218→2. Run relevant validation.
+   219→3. Commit the change.
+   220→4. Push to the approved development branch when GitHub access is available.
+   221→5. Record branch, commit hash and push status.
+   222→6. For UI changes, refresh/review the live preview.
+   223→
+   224→This means accepted work should be continuously reflected in GitHub rather than accumulating as an untracked local-only project.
+   225→
+   226→#### 16.4 Security
+   227→Never commit passwords, GitHub tokens, API keys, `.env` secrets, PLC credentials, customer secrets, real patient information or confidential operational data.
+   228→
+   229→If GitHub access is unavailable, do not claim that synchronization occurred. Preserve local commits and report the exact status.
+   230→
+   231→### 17. Matt Pocock Engineering Skills
+   232→Repository: https://github.com/mattpocock/skills
+   233→
+   234→These skills are ENGINEERING PROCESS TOOLS, not Circum business modules. Use available/documented skills for requirements analysis, documentation review, domain modeling, codebase design, TDD, debugging, code review, architecture improvement, specification, ticket decomposition and implementation.
+   235→
+   236→The exact installed version and available skill names are authoritative. Never invent a skill name.
+   237→
+   238→Skills never override this PRD. If a skill conflicts with an approved Circum requirement:
+   239→STOP → identify conflict → propose resolution → wait for owner approval.
+   240→
+   241→### 18. Documentation
+   242→Maintain:
+   243→docs/PRD/
+   244→docs/architecture/
+   245→docs/adr/
+   246→docs/validation/
+   247→docs/testing/
+   248→docs/operations/
+   249→docs/api/
+   250→docs/user-guides/
+   251→docs/ui-ux/
+   252→docs/phase-previews/
+   253→docs/git/
+   254→CONTEXT.md
+   255→DOMAIN_GLOSSARY.md
+   256→
+   257→### 19. Validation-Minded Engineering
+   258→For controlled features:
+   259→Intended Use → Requirement → Risk → Design → Implementation → Test → Evidence → Review → Approval → Change History.
+   260→
+   261→For UI/UX-controlled delivery also use:
+   262→UX Requirement → Design → Live Preview → Owner Review → Approved Design Evidence → Implementation → Browser Verification → Change History.
+   263→
+   264→Do not claim automatic ISO/FDA/GxP compliance merely because software features exist. Compliance depends on applicable requirements, intended use, procedures, validated configuration, infrastructure, security and evidence.
+   265→
+   266→### 20. Consolidated Development Roadmap — PHASE 0 TO PHASE 14
+   267→**Phase 0:** Discovery / existing-project analysis / architecture / engineering environment / skills capability / GitHub connectivity / live-preview capability  
+   268→**Phase 1:** Identity / organization / sites / departments / roles / permissions / authentication / audit  
+   269→**Phase 2:** Product / device / revision / BOM / material master / suppliers  
+   270→**Phase 3:** Production planning / work orders / routing / operations / shifts / execution  
+   271→**Phase 4:** Traceability / genealogy / impact analysis  
+   272→**Phase 5:** Quality / inspection / laboratory / specifications / testing  
+   273→**Phase 6:** NCR / nonconformity / deviation / RCA / CAPA  
+   274→**Phase 7:** Document control / training / change control / risk / audits  
+   275→**Phase 8:** Equipment / maintenance / calibration / qualification / validation  
+   276→**Phase 9:** Cleanroom / packaging / sterilization / batch review / release-disposition  
+   277→**Phase 10:** Lean / OEE / VSM / downtime / bottlenecks  
+   278→**Phase 11:** Analytics / reporting / dashboards  
+   279→**Phase 12:** AI assistant / RAG / controlled intelligence  
+   280→**Phase 13:** Integrations / deployment / backup / recovery / observability  
+   281→**Phase 14:** Enterprise hardening / performance / security / final validation
+   282→
+   283→### 21. Per-Phase UI/UX Preview Scope
+   284→The exact screen set must be derived from the PRD and existing project. The following preview goals are mandatory guidance for each phase:
+   285→
+   286→**Phase 0 — Shell & Design Foundation**  
+   287→Preview application shell, navigation/sidebar, header, site/context selector, global search, grid/layout system, typography, cards, table style, status language, responsive behavior, RTL support and preview mechanics.
+   288→
+   289→**Phase 1 — Identity & Administration**  
+   290→Preview sign-in/session states, role-aware navigation, site/department administration, user/role screens, permissions and audit views.
+   291→
+   292→**Phase 2 — Product & Materials**  
+   293→Preview product/device master, revisions, BOM, material lots, suppliers, search/filter and record detail/comparison patterns.
+   294→
+   295→**Phase 3 — Production Execution**  
+   296→Preview planning board, work-order detail, routing/operations, shift handover, execution status, progress and operator workflows.
+   297→
+   298→**Phase 4 — Traceability**  
+   299→Preview forward/backward genealogy explorer, trace links, impact analysis and drill-down to evidence.
+   300→
+   301→**Phase 5 — Quality & Laboratory**  
+   302→Preview inspection plans, sample/test screens, specification/result comparison, review/disposition states and quality dashboards.
+   303→
+   304→**Phase 6 — NCR / Deviation / RCA / CAPA**  
+   305→Preview queues, severity/status, investigation timeline, root-cause evidence, actions, approvals, effectiveness and overdue indicators.
+   306→
+   307→**Phase 7 — Documents / Training / Change / Risk / Audits**  
+   308→Preview lifecycle states, controlled-document viewer, training matrix, change impact/risk, audit planning and evidence.
+   309→
+   310→**Phase 8 — Equipment / Maintenance / Calibration / Validation**  
+   311→Preview equipment health/status, maintenance queue, calibration status, qualification/validation plans and evidence.
+   312→
+   313→**Phase 9 — Cleanroom / Packaging / Sterilization / Batch Review**  
+   314→Preview monitoring/excursion screens, packaging execution, sterilization trace, batch review checklist and human release/disposition workflow.
+   315→
+   316→**Phase 10 — Lean / OEE / VSM**  
+   317→Preview executive/plant OEE cockpit, availability/performance/quality, downtime Pareto, bottleneck analysis and VSM.
+   318→
+   319→**Phase 11 — Analytics / Reporting**  
+   320→Preview KPI dashboards, trend views, report builder/filters, exports where applicable and drill-downs.
+   321→
+   322→**Phase 12 — AI Intelligence**  
+   323→Preview controlled AI assistant with Answer / Evidence / Interpretation / Recommendation / Limitations, source/evidence panel and visible human-approval boundaries.
+   324→
+   325→**Phase 13 — Integrations / Deployment / Recovery / Observability**  
+   326→Preview integration status, connector configuration, deployment/health, backups/recovery status and observability views.
+   327→
+   328→**Phase 14 — Hardening / Performance / Security / Final Validation**  
+   329→Preview enterprise administration, security posture, performance/health, validation evidence and final operational readiness.
+   330→
+   331→### 22. Mandatory Phase Gate
+   332→At every phase:
+   333→STOP FEATURE DEVELOPMENT → Build → Unit tests → Integration tests → API tests → Database tests → Authorization tests → Workflow tests → UI tests → E2E tests → Regression → Security review → Data-integrity review → Audit review → Domain-language review → UX/accessibility review → Code review → Performance review → Browser/console review → Git status review → GitHub sync when authorized/available → Fix → Retest → Final regression → Phase Validation Report → STOP → Owner approval.
+   334→
+   335→Never advance automatically.
+   336→
+   337→Critical failure = PHASE FAIL; remain in the current phase until fixed and retested.
+   338→
+   339→### 23. Phase Validation Report
+   340→Produce:
+   341→Phase; Objective; Requirements covered; Features completed; Files changed; Database changes; API changes; UI changes; UX preview route; UX preview revision; Owner UX decision; Design-system changes; Domain-model changes; ADR changes; Tests/results; Bugs found/fixed; Regression results; Security review; Data-integrity review; Audit review; Performance review; Browser/console review; Git branch; Commit hashes; GitHub sync status; Known limitations; Remaining issues; Final status PASS / CONDITIONAL / FAIL.
+   342→
+   343→Then:
+   344→`PHASE GATE STATUS: READY FOR OWNER REVIEW`
+   345→
+   346→STOP.
+   347→
+   348→### 24. Demo Data
+   349→Use synthetic DEMO/TEST data where real Circum data is unavailable. Label it clearly. Never present invented information as real Circum information. Never include confidential information or secrets.
+   350→
+   351→For phase previews, use deterministic synthetic data so preview comparisons remain stable between revisions.
+   352→
+   353→### 27. Product Blueprint — Manufacturing & QMS + Lean Operational Excellence
+   354→
+   355→#### 27.1 Product positioning
+   356→CIRCUM is a connected operational management platform, not only a dashboard. It combines:
+   357→**Manufacturing Execution + QMS + Traceability + Equipment + Lean Operational Excellence + Analytics + Controlled AI.**
+   358→
+   359→The product operating loop is:
+   360→**Sense → Understand → Decide → Act → Verify → Standardize.**
+   361→
+   362→The management data loop is:
+   363→**Signal → Anomaly → Loss → Impact → Root Cause → Action → Owner → Result → Standardize.**
+   364→
+   365→The platform must support three layers of use:
+   366→- **Executive:** what is happening, what is risky, and what decision is needed.
+   367→- **Management:** why it is happening, what should be done, and who owns it.
+   368→- **Operations:** what must be executed, recorded, verified or escalated now.
+   369→
+   370→#### 27.2 Role-based experience model
+   371→The existing configurable RBAC list remains authoritative. CIRCUM should provide role-specific experiences without creating isolated data silos.
+   372→
+   373→| Role | Main question | Primary experience |
+   374→|---|---|---|
+   375→| Executive Viewer | What is the business/site health? | Read-only executive cockpit |
+   376→| Plant Manager / Directeur | What needs my decision today? | Command Center + Action Queue |
+   377→| Production Manager | Will we hit plan? Why not? | Production control |
+   378→| Planner | Can demand be met with available capacity/material? | Planning/capacity board |
+   379→| Shift Supervisor | What is happening on my lines now? | Real-time shift board |
+   380→| Operator | What do I do now? | My Work / execution |
+   381→| Quality Manager / QA | Is quality under control? | QMS cockpit |
+   382→| Quality Engineer | Is this problem properly investigated? | NCR/deviation/RCA/CAPA |
+   383→| Laboratory | Which samples/tests need action? | Lab workbench |
+   384→| Maintenance Manager | Why are assets failing? | Equipment health |
+   385→| Maintenance/Calibration Technician | What work is due now? | My Work / maintenance |
+   386→| Lean Manager | Where is the waste and which problem should we attack? | Lean Intelligence |
+   387→| Warehouse/Logistics | Do we have the right material at the right place? | Inventory/WIP/genealogy |
+   388→| Validation Engineer | Is validated evidence complete? | Validation workbench |
+   389→| Auditor | Can I trace the evidence? | Audit/evidence view |
+   390→| Site/Super Administrator | Is the platform configured and controlled? | Administration |
+   391→
+   392→Role-specific UX must follow least privilege and controlled workflow permissions. No role should receive unnecessary navigation or actions.
+   393→
+   394→#### 27.3 Command Center and Management by Exception
+   395→The Plant Manager/Directeur Command Center should provide:
+   396→- plant/site health
+   397→- OEE and production attainment
+   398→- quality health
+   399→- delivery risk
+   400→- safety indicators where configured
+   401→- WIP and flow health
+   402→- equipment constraints
+   403→- critical quality events
+   404→- top losses
+   405→- overdue actions
+   406→- active improvement portfolio
+   407→
+   408→The Command Center must distinguish:
+   409→- **Alerts:** events requiring awareness.
+   410→- **Action Queue:** prioritized work/decisions requiring an owner.
+   411→
+   412→Prioritization should consider configured risk, impact, urgency, frequency and recurrence. This prioritization is advisory and must never override controlled quality/safety workflows.
+   413→
+   414→#### 27.4 Lean Intelligence and Loss Tree
+   415→Expand Phase 10 to provide an integrated Lean Intelligence layer:
+   416→**OEE → Loss Tree → Pareto → Bottleneck → WIP/Flow → VSM → Future State → SMED → A3 → Kaizen → Impact → Sustainment.**
+   417→
+   418→Support loss categories for OEE:
+   419→- Availability: breakdowns, setup/changeover, waiting, shortages, stops as configured.
+   420→- Performance: slow cycles, minor stops, speed loss/reduced rate.
+   421→- Quality: scrap, rework, startup rejects and defects.
+   422→
+   423→Preferred drill-down:
+   424→Plant → Area → Line → Machine → Loss Category → Loss Reason → Event → Root Cause → Action → KPI/Cost Impact.
+   425→
+   426→All loss analysis must use trusted operational data. Missing or uncertain data must be visible to the user.
+   427→
+   428→#### 27.5 A3 / structured problem solving
+   429→Add Lean problem solving as a first-class controlled workflow:
+   430→**Problem → Current Condition → Target → Gap → Root Cause → Countermeasures → Action Plan → Verification → Standardization.**
+   431→
+   432→A3 records should be able to reference:
+   433→- OEE losses
+   434→- downtime events
+   435→- quality records
+   436→- equipment events
+   437→- production performance
+   438→- traceability evidence
+   439→- existing NCR/CAPA/Deviations when relevant.
+   440→
+   441→Hypothesis must remain distinct from verified root cause.
+   442→
+   443→#### 27.6 Kaizen / Continuous Improvement
+   444→Provide an improvement portfolio for Lean teams and managers.
+   445→Each improvement may contain:
+   446→- unique ID
+   447→- problem/opportunity
+   448→- owner
+   449→- area/line
+   450→- baseline
+   451→- target
+   452→- expected impact
+   453→- actual impact
+   454→- affected KPI
+   455→- due date
+   456→- implementation evidence
+   457→- before/after evidence
+   458→- verification period
+   459→- sustainment state.
+   460→
+   461→Suggested state progression:
+   462→Idea → Assessment → Approved → In Progress → Verification → Standardized → Closed.
+   463→
+   464→#### 27.7 Daily Management / SQDCP
+   465→Provide a daily management board for configured factory use, covering:
+   466→Safety • Quality • Delivery • Cost • People.
+   467→
+   468→Include:
+   469→- target vs actual
+   470→- abnormalities
+   471→- action owners
+   472→- due dates
+   473→- escalation
+   474→- shift handover
+   475→- recent activity
+   476→- tier visibility.
+   477→
+   478→#### 27.8 Capacity, demand and bottlenecks
+   479→Connect:
+   480→**Demand → Available Capacity → Planned Production → Actual Production.**
+   481→
+   482→Explain feasibility gaps through configured constraints such as:
+   483→- machine capacity
+   484→- material availability
+   485→- labor/shift capacity
+   486→- maintenance windows
+   487→- quality holds
+   488→- bottlenecks.
+   489→
+   490→Do not silently “optimize” a production plan without a controlled user action and appropriate permissions.
+   491→
+   492→#### 27.9 Cost-of-loss and business impact
+   493→Where reliable cost data is configured, allow operational events and improvements to carry:
+   494→- estimated loss
+   495→- realized loss
+   496→- avoided loss
+   497→- capacity released
+   498→- throughput benefit
+   499→- quality cost impact
+   500→- estimated/realized savings.
+   501→
+   502→Never invent financial values. If cost data is not configured, show operational impact instead.
+   503→
+   504→#### 27.10 KPI Dictionary
+   505→Create a governed KPI dictionary for metrics used throughout the application.
+   506→Each KPI should record:
+   507→- Name
+   508→- Definition
+   509→- Formula
+   510→- Source data
+   511→- Refresh frequency
+   512→- Owner
+   513→- Target
+   514→- Thresholds
+   515→- Exclusions
+   516→- Drill-down path
+   517→- Version/validation status.
+   518→
+   519→KPI calculations must be centrally governed and testable, not duplicated across individual UI screens.
+   520→
+   521→#### 27.11 Factory Digital Thread
+   522→Make the core traceability chain directly navigable:
+   523→**Customer/Project → Product → Revision → BOM → Material Lot → Work Order → Batch/Device Lot → Operations → Equipment → Operators → Inspection/Testing → Packaging → Sterilization → Disposition → Shipment.**
+   524→
+   525→Where appropriate, enable reverse impact analysis:
+   526→- material lot → affected work orders/batches
+   527→- equipment → affected events/batches
+   528→- inspection result → affected lot/batch
+   529→- NCR/deviation/CAPA → affected entities.
+   530→
+   531→Every link must respect authorization and data integrity.
+   532→
+   533→#### 27.12 Manager drill-down
+   534→For supported metrics, standard drill-down should be:
+   535→**Plant → Area → Line → Machine/Process → Shift → Product/Revision → Work Order/Batch → Event/Record → Evidence → Action.**
+   536→
+   537→No major KPI should be a dead end if underlying data supports further inspection.
+   538→
+   539→#### 27.13 VSM current state + future state simulation
+   540→Phase 10 VSM must support:
+   541→1. Current State, based on measured trusted data.
+   542→2. Future State, based on explicit assumptions.
+   543→3. Scenario comparison.
+   544→
+   545→Potential scenario controls:
+   546→- WIP reduction
+   547→- changeover reduction
+   548→- cycle-time improvement
+   549→- waiting-time reduction
+   550→- line balancing
+   551→- capacity change.
+   552→
+   553→Always label:
+   554→**ACTUAL DATA / SCENARIO ASSUMPTION / SIMULATED RESULT.**
+   555→
+   556→Scenario outcomes are decision-support calculations, not historical facts.
+   557→
+   558→#### 27.14 Standard Work
+   559→Where applicable, connect production execution with controlled standard work:
+   560→- standard cycle time
+   561→- work sequence
+   562→- standard WIP
+   563→- work instruction
+   564→- skill requirement
+   565→- equipment requirement
+   566→- quality checkpoints.
+   567→
+   568→Measure Standard vs Actual without bypassing controlled work instructions.
+   569→
+   570→#### 27.15 CIRCUM flagship differentiators
+   571→The platform should visibly differentiate itself through:
+   572→1. Factory Command Center.
+   573→2. Management by Exception.
+   574→3. Loss Tree / Loss Analysis.
+   575→4. Factory Digital Thread.
+   576→5. Integrated Lean Intelligence.
+   577→6. Future-State VSM scenario planning.
+   578→7. A3 / Kaizen improvement management.
+   579→8. Daily Management / SQDCP.
+   580→9. Before/After/Sustainment verification.
+   581→10. Controlled Lean/QMS AI Copilot.
+   582→
+   583→These are differentiators, not permission to weaken the original PRD's safety, quality, traceability or data-integrity priorities.
+   584→
+   585→### 28. Information Architecture
+   586→Preferred top-level navigation:
+   587→- Command Center
+   588→- Production
+   589→  - Planning
+   590→  - Work Orders
+   591→  - Execution
+   592→  - Shifts / Handover
+   593→- Quality / QMS
+   594→  - Inspection
+   595→  - NCR
+   596→  - Deviations
+   597→  - CAPA
+   598→  - Batch Review / Release
+   599→  - Laboratory
+   600→- Traceability
+   601→- Equipment
+   602→  - Maintenance
+   603→  - Calibration
+   604→  - Qualification / Validation
+   605→- Lean
+   606→  - OEE
+   607→  - Loss Analysis
+   608→  - VSM
+   609→  - Bottlenecks
+   610→  - SMED
+   611→  - A3
+   612→  - Kaizen
+   613→  - Daily Management
+   614→- Analytics / Reporting
+   615→- Documents / Training
+   616→- Integrations
+   617→- Administration
+   618→
+   619→Actual navigation remains role-aware and must be derived from the project's existing modules and permissions.
+   620→
+   621→### 29. User Journey Requirements
+   622→Every phase must document at least one role journey that crosses screens/workflows. Required journey families include:
+   623→
+   624→**Production abnormality:** Operator → Supervisor → Maintenance/Quality → Production impact → escalation/closure.
+   625→
+   626→**Quality event:** Inspection/Test → NCR/Deviation → Investigation → CAPA → Effectiveness → batch impact/review.
+   627→
+   628→**Lean improvement:** KPI anomaly → Loss Tree → A3/Kaizen → action → before/after → sustainment.
+   629→
+   630→**Material constraint:** shortage → Warehouse → Planner → production schedule → delivery risk.
+   631→
+   632→**Traceability investigation:** Batch/Lot → source material/equipment/operators/results → impacted entities → evidence.
+   633→
+   634→Previews must demonstrate these journeys where the phase scope allows them, rather than showing isolated static pages.
+   635→
+   636→### 30. UI/UX Design System and Preview Requirements
+   637→The target UX is a modern industrial enterprise interface inspired by the supplied Circum and LeanFactory references while remaining original to CIRCUM.
+   638→
+   639→Design-system rules:
+   640→- clean light workspace with strong navy navigation
+   641→- blue primary interaction language
+   642→- restrained semantic status colors
+   643→- KPI cards with strong numerical hierarchy
+   644→- compact filter/context controls
+   645→- dense but readable tables
+   646→- operational charts with clear decision purpose
+   647→- action and alert surfaces
+   648→- timeline/evidence panels for controlled workflows
+   649→- reusable forms and state patterns
+   650→- responsive tablet/mobile patterns where relevant
+   651→- Arabic RTL support
+   652→- keyboard/focus/accessibility behavior
+   653→- minimal purposeful motion.
+   654→
+   655→Every phase preview must include relevant states for:
+   656→loading, empty, error, disabled, unauthorized/permission-denied, success and controlled workflow transitions.
+   657→
+   658→### 31. GitHub Development and Evidence Contract
+   659→The project should be continuously traceable to the owner's GitHub repository when authorization/access is available.
+   660→
+   661→Phase 0 must record:
+   662→- repository URL/remote
+   663→- default branch
+   664→- current branch
+   665→- working tree status
+   666→- branch conventions
+   667→- PR conventions if present
+   668→- authentication/access capability.
+   669→
+   670→Recommended development branch when no existing convention conflicts:
+   671→`glm5.2-development`
+   672→
+   673→Each coherent accepted change should record:
+   674→- branch
+   675→- commit hash
+   676→- commit message
+   677→- files changed
+   678→- tests run
+   679→- preview route/evidence for UI changes
+   680→- push result.
+   681→
+   682→Use explicit statuses:
+   683→- `GITHUB SYNC: PUSHED`
+   684→- `GITHUB SYNC: COMMIT CREATED — PUSH BLOCKED`
+   685→- `GITHUB SYNC: UNAVAILABLE`
+   686→
+   687→Never commit secrets, `.env` files containing secrets, access tokens, customer secrets, PLC credentials or confidential operational/quality data.
+   688→
+   689→### 32. Two-Level Phase Approval
+   690→Every phase has two separate owner decisions:
+   691→
+   692→**A. UX Preview Approval**
+   693→Confirms that the visual hierarchy, navigation, role experience and interaction model are acceptable before broad implementation.
+   694→
+   695→**B. Phase Validation Approval**
+   696→Confirms that the implemented phase has passed the required technical/domain/security/data-integrity/browser checks.
+   697→
+   698→The project must stop at both gates.
+   699→
+   700→### 33. Expanded Phase 10 Scope — Lean Operational Excellence
+   701→Phase 10 is the signature Lean phase and should include, as supported by the existing project/domain model:
+   702→- OEE cockpit
+   703→- Availability / Performance / Quality drill-down
+   704→- Loss Tree
+   705→- Downtime Pareto
+   706→- bottleneck/constraint analysis
+   707→- WIP and flow
+   708→- VSM Current State
+   709→- VSM Future State
+   710→- scenario simulation
+   711→- SMED/changeover analytics
+   712→- A3 problem solving
+   713→- Kaizen portfolio
+   714→- Daily Management / SQDCP
+   715→- action queue
+   716→- before/after improvement verification
+   717→- sustainment tracking.
+   718→
+   719→### 34. Expanded Phase 11–12 Management Intelligence
+   720→Phase 11 should unify operational and improvement analytics without duplicating governed KPI logic.
+   721→
+   722→Phase 12 should make AI useful as a controlled Lean/QMS Copilot for:
+   723→- KPI explanation
+   724→- anomaly interpretation
+   725→- loss-pattern detection
+   726→- evidence retrieval
+   727→- similar-event discovery
+   728→- root-cause hypotheses
+   729→- action recommendations
+   730→- report drafting.
+   731→
+   732→AI must remain advisory and evidence-aware. It must never autonomously make controlled product-quality decisions.
+   733→
+   734→### 35. Updated Success Criteria
+   735→In addition to the existing success criteria, success requires:
+   736→- each role has an appropriate experience rather than a generic dashboard
+   737→- operational data can flow into management analysis and improvement workflows
+   738→- major KPI anomalies can lead to traceable action where appropriate
+   739→- Lean tools are interconnected rather than isolated reports
+   740→- VSM supports both current-state visibility and future-state scenario planning
+   741→- improvement actions have measurable before/after verification where data permits
+   742→- every phase has a browser-visible UX preview and owner decision
+   743→- accepted changes have truthful Git/GitHub evidence
+   744→- the system preserves the original safety, quality, traceability, data-integrity, validation and AI-governance priorities.
+   745→
+   746→
+   747→### 25. Success Criteria
+   748→The platform must be reliable, secure, maintainable, scalable, testable, observable, multilingual, traceable, audit-ready, validation-minded, usable by factory personnel, capable of controlled QMS workflows, capable of production analytics and safe AI usage.
+   749→
+   750→Additional delivery success criteria:
+   751→- Every phase 0–14 has a browser-visible UI/UX preview and owner decision record.
+   752→- The visual system is consistent across modules instead of being rebuilt page-by-page.
+   753→- Accepted engineering changes are traceable to Git commits.
+   754→- GitHub synchronization status is explicit and truthful.
+   755→- UI previews do not bypass authentication, authorization, controlled workflows or data-integrity rules.
+   756→
+   757→### 26. Owner Approval Rule
+   758→The project has two explicit approval gates per phase:
+   759→1. **UX Preview Gate** before broad implementation.
+   760→2. **Phase Validation Gate** after implementation and validation.
+   761→
+   762→The system must stop at both gates and wait for owner approval. Never advance automatically.
+   763→
+   764→END OF CIRCUM MASTER PRD
+   765→
